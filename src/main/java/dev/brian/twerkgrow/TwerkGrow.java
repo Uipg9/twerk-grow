@@ -34,7 +34,7 @@ public class TwerkGrow implements ModInitializer {
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 				boolean sneaking = player.isShiftKeyDown() && !player.isSpectator();
-				if (tracker.update(player.getUUID(), sneaking)) {
+				if (tracker.update(player.getUUID(), sneaking, server.getTickCount())) {
 					growAround(player);
 				}
 			}
@@ -49,8 +49,8 @@ public class TwerkGrow implements ModInitializer {
 		for (BlockPos pos : BlockPos.betweenClosed(center.offset(-r, -VERTICAL_RANGE, -r), center.offset(r, VERTICAL_RANGE, r))) {
 			BlockState state = level.getBlockState(pos);
 			if (state.isAir()) continue;
-			String path = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
-			if (GrowthRules.isExcluded(path) || state.is(BlockTags.FLOWERS)) continue;
+			Identifier key = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+			if (GrowthRules.shouldSkip(key.getNamespace(), key.getPath(), state.is(BlockTags.FLOWERS))) continue;
 			if (state.is(Blocks.SUGAR_CANE)) {
 				growSugarCane(level, pos.immutable());
 			} else if (state.getBlock() instanceof BonemealableBlock b

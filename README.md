@@ -7,9 +7,11 @@ Sneak to bonemeal nearby crops, saplings and sugar cane. A Fabric mod for **Mine
 
 - Each time you **start sneaking**, growable blocks within 5 blocks (3 vertically) get a bonemeal
   effect. Holding sneak does not repeat; twerk to keep growing.
+  Growth fires at most once every 10 ticks (half a second) per player, so very fast toggling
+  does not grow faster or lag servers.
 - Works on crops, saplings, stems, sweet berries, cocoa and similar. Sugar cane grows one block
   taller, up to the vanilla height of 3.
-- Grass, ferns, moss, nylium, glow lichen and flowers are left alone.
+- Grass, ferns, moss, nylium, glow lichen and flowers are left alone (mangrove propagules still grow).
 
 ## Development (PowerShell)
 

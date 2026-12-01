@@ -7,20 +7,41 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
 class GrowthRulesTest {
+	private static final String MC = "minecraft";
+
 	@Test
 	void excludesGrassAndGroundCover() {
 		for (var id : new String[] {"grass_block", "short_grass", "tall_grass", "fern", "large_fern",
-				"moss_block", "moss_carpet", "crimson_nylium", "warped_nylium", "glow_lichen"}) {
-			assertTrue(GrowthRules.isExcluded(id), id);
+				"short_dry_grass", "tall_dry_grass", "bush",
+				"moss_block", "moss_carpet", "pale_moss_block", "pale_moss_carpet", "pale_hanging_moss",
+				"crimson_nylium", "warped_nylium", "rooted_dirt", "azalea", "flowering_azalea", "glow_lichen"}) {
+			assertTrue(GrowthRules.isExcluded(MC, id), id);
 		}
 	}
 
 	@Test
 	void keepsCropsSaplingsAndSugarcane() {
 		for (var id : new String[] {"wheat", "carrots", "potatoes", "beetroots", "oak_sapling",
-				"melon_stem", "pumpkin_stem", "sweet_berry_bush", "cocoa", "sugar_cane", "bamboo_sapling"}) {
-			assertFalse(GrowthRules.isExcluded(id), id);
+				"melon_stem", "pumpkin_stem", "sweet_berry_bush", "cocoa", "sugar_cane", "bamboo_sapling",
+				"mangrove_propagule"}) {
+			assertFalse(GrowthRules.isExcluded(MC, id), id);
 		}
+	}
+
+	@Test
+	void exclusionsOnlyApplyToVanillaBlocks() {
+		assertFalse(GrowthRules.isExcluded("somemod", "azalea"), "modded block sharing a vanilla path");
+		assertFalse(GrowthRules.isExcluded("somemod", "grass_block"));
+	}
+
+	@Test
+	void flowersAreSkippedButMangrovePropaguleIsNot() {
+		// 26.3 puts minecraft:mangrove_propagule in #minecraft:flowers.
+		assertTrue(GrowthRules.shouldSkip(MC, "poppy", true));
+		assertTrue(GrowthRules.shouldSkip("somemod", "mangrove_propagule", true));
+		assertFalse(GrowthRules.shouldSkip(MC, "mangrove_propagule", true));
+		assertFalse(GrowthRules.shouldSkip(MC, "wheat", false));
+		assertTrue(GrowthRules.shouldSkip(MC, "short_grass", false));
 	}
 
 	@Test
@@ -32,10 +53,7 @@ class GrowthRulesTest {
 	}
 
 	@Test
-	void radiusIsClampedToSaneRange() {
+	void defaultRadius() {
 		assertEquals(5, GrowthRules.DEFAULT_RADIUS);
-		assertEquals(1, GrowthRules.clampRadius(0));
-		assertEquals(16, GrowthRules.clampRadius(99));
-		assertEquals(7, GrowthRules.clampRadius(7));
 	}
 }

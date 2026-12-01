@@ -24,13 +24,6 @@
 			"dev.brian.twerkgrow.client.TwerkGrowClientGameTest"
 		]
 	},
-	"mixins": [
-		"twerk_grow.mixins.json",
-		{
-			"config": "twerk_grow.client.mixins.json",
-			"environment": "client"
-		}
-	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "${minecraft_dependency}",
