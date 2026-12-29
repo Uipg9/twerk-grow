@@ -1,6 +1,6 @@
 # Twerk Grow
 
-Sneak to bonemeal nearby crops, saplings and sugar cane. A Fabric mod for **Minecraft 26.3**
+Sneak to bonemeal nearby crops, saplings and sugar cane. A Fabric mod for **Minecraft 26.4**
 (Java 25, Mojang names). Server-side logic, so it works in singleplayer and on servers.
 
 ## Behavior
